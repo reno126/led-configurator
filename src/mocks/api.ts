@@ -17,7 +17,7 @@ export const fetchPriceList = (): Promise<PriceList> => {
   return new Promise<PriceList>((resolve) => {
     setTimeout(() => {
       resolve({ rgb: 45, warm: 35, cold: 25 });
-    }, 500);
+    }, 2500);
   });
 };
 

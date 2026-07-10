@@ -1,33 +1,33 @@
 import { use } from "react";
-import { getPriceList } from "../services/getPriceList";
 import type { FormOption } from "./LedForm";
 import { LedForm } from "./LedForm";
+import type { LedConfig } from "@/services/apitypes";
+import { getLedConfig } from "@/services/getLedConfig";
 
 export function LedContainer() {
-  const priceListPromise = getPriceList();
-  const priceList = use(priceListPromise);
-  console.log(priceList);
+  const ledConfigPromise = getLedConfig();
+  const ledConfig = use(ledConfigPromise);
 
   return (
     <div>
       <LedForm
-        controllerOptions={mapRawDataToTypeOptions(priceList.items)}
-        ledTypeOptions={ledTypeOptions}
+        controllerOptions={ledTypeOptions}
+        ledTypeOptions={mapRawDataToTypeOptions(ledConfig.ledTypes)}
       />
     </div>
   );
 }
 
 // raczej temp
-function mapRawDataToTypeOptions(items: string[]): FormOption[] {
-  return items.map((item, index) => ({
-    label: item,
-    value: index.toString(),
+function mapRawDataToTypeOptions(items: LedConfig["ledTypes"]): FormOption[] {
+  return items.map((item) => ({
+    label: item.name,
+    value: item.id,
   }));
 }
 
 const ledTypeOptions = [
-  { value: "rgb", label: "RGB Multicolor" },
-  { value: "warm", label: "Warm White" },
-  { value: "cold", label: "Cold White" },
+  { value: "wall", label: "Wall (classic)" },
+  { value: "radio", label: "Remote pilot" },
+  { value: "smart", label: "Smartphone" },
 ] satisfies FormOption[];

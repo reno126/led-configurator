@@ -1,8 +1,8 @@
-import { useFormStatus } from "react-dom";
+interface LedSubmitButtonProps {
+  pending?: boolean;
+}
 
-export function LedSubmitButton() {
-  const { pending } = useFormStatus();
-
+export function LedSubmitButton({ pending }: LedSubmitButtonProps) {
   return (
     <button type="submit" disabled={pending}>
       {pending

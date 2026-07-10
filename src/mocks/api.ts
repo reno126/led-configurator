@@ -1,4 +1,4 @@
-interface FormValues {
+export interface FormValues {
   ledType?: string;
   tabeLenght?: number;
   controller?: string[];
@@ -9,6 +9,8 @@ export interface PriceList {
 }
 
 export const apiSaveConfig = async (data: FormValues): Promise<FormValues> => {
+  console.log("posting...", data);
+
   // 201
   await new Promise((resolve) => setTimeout(resolve, 1500));
 

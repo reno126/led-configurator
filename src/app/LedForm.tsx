@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useActionState } from "react";
 import { LedSubmitButton } from "./LedSubmitButton";
+import { postLedConfiguration } from "../services/postLedConfiguration";
 
 export interface FormOption {
   value: string;
@@ -16,39 +17,27 @@ export interface FormProps {
   defaultValues?: FormValues;
   ledTypeOptions: FormOption[];
   controllerOptions: FormOption[];
-  onSubmit?: (data: FormValues) => void;
 }
 
 export function LedForm({
   defaultValues,
   ledTypeOptions,
   controllerOptions,
-  onSubmit,
 }: FormProps) {
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-
-    const ledType = formData.get("ledType") as string;
-    const tabeLenghtVal = formData.get("tabeLenght");
-    const tabeLenght = tabeLenghtVal ? Number(tabeLenghtVal) : undefined;
-    const controller = formData.getAll("controller") as string[];
-
-    onSubmit?.({
-      ledType,
-      tabeLenght,
-      controller,
-    });
-  };
+  const [state, formAction, isPending] = useActionState(
+    postLedConfiguration,
+    null,
+  );
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form action={formAction}>
       <div>
         <label htmlFor="ledType">LED Type:</label>
         <select
           id="ledType"
           name="ledType"
           defaultValue={defaultValues?.ledType}
+          disabled={isPending}
           required
         >
           {ledTypeOptions.map((opt) => (
@@ -66,6 +55,7 @@ export function LedForm({
           id="tabeLenght"
           name="tabeLenght"
           defaultValue={defaultValues?.tabeLenght}
+          disabled={isPending}
           required
         />
       </div>
@@ -80,6 +70,7 @@ export function LedForm({
                 name="controller"
                 value={opt.value}
                 defaultChecked={defaultValues?.controller?.includes(opt.value)}
+                disabled={isPending}
               />
               {opt.label}
             </label>
@@ -87,7 +78,11 @@ export function LedForm({
         ))}
       </div>
 
-      <LedSubmitButton />
+      <LedSubmitButton pending={isPending} />
+
+      {state?.success && <p>Sukces! Zapisano konfigurację.</p>}
+
+      {state?.error && <p>Błąd: {state.error}</p>}
     </form>
   );
 }

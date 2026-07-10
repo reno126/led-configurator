@@ -1,17 +1,17 @@
 import React from "react";
 import { ErrorBoundaryClass } from "../errors/ErrorBoundaryClass";
 
-interface ErrorBoundaryProps {
+interface LedErrorBoundaryProps {
   title?: string;
   beforeReset?: () => void;
   children: React.ReactNode;
 }
 
-export default function ErrorBoundary({
+export function LedErrorBoundary({
   title = "Błąd pobierania danych",
   beforeReset,
   children,
-}: ErrorBoundaryProps) {
+}: LedErrorBoundaryProps) {
   return (
     <ErrorBoundaryClass
       fallback={(error, reset) => (

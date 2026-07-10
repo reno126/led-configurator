@@ -1,20 +1,18 @@
 import { Suspense } from "react";
 import "./App.css";
-import ConfiguratorContainer from "./app/ConfiguratorContainer";
-import ErrorBoundary from "./app/ErrorBoundary";
+import { LedContainer } from "./app/LedContainer";
+import { LedErrorBoundary } from "./app/LedErrorBoundary";
 import { clearPriceListCache } from "./services/getPriceList";
 
-function App() {
+export function App() {
   return (
-    <ErrorBoundary beforeReset={clearPriceListCache}>
+    <LedErrorBoundary beforeReset={clearPriceListCache}>
       <main id="main-content">
         <h1>LED Configurator</h1>
         <Suspense fallback={<div>Ładowanie cennika z hurtowni...</div>}>
-          <ConfiguratorContainer />
+          <LedContainer />
         </Suspense>
       </main>
-    </ErrorBoundary>
+    </LedErrorBoundary>
   );
 }
-
-export default App;

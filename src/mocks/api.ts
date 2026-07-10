@@ -8,18 +8,8 @@ export interface LedConfig {
 }
 
 export interface PriceList {
-  rgb: number;
-  warm: number;
-  cold: number;
+  items: string[];
 }
-
-export const fetchPriceList = (): Promise<PriceList> => {
-  return new Promise<PriceList>((resolve) => {
-    setTimeout(() => {
-      resolve({ rgb: 45, warm: 35, cold: 25 });
-    }, 2500);
-  });
-};
 
 export const apiSaveConfig = async (
   config: Omit<LedConfig, "id">,

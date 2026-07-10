@@ -1,26 +1,21 @@
-export interface LedConfig {
-  id: number;
-  stripType: "rgb" | "warm" | "cold";
-  length: number;
-  powerSupply: "standard" | "premium";
-  includeInstallation: boolean;
-  pending?: boolean;
+interface FormValues {
+  ledType?: string;
+  tabeLenght?: number;
+  controller?: string[];
 }
 
 export interface PriceList {
   items: string[];
 }
 
-export const apiSaveConfig = async (
-  config: Omit<LedConfig, "id">,
-): Promise<LedConfig> => {
+export const apiSaveConfig = async (data: FormValues): Promise<FormValues> => {
+  // 201
   await new Promise((resolve) => setTimeout(resolve, 1500));
 
-  if (config.length > 25) {
-    throw new Error(
-      "Dla linii LED powyżej 25m wymagany jest indywidualny projekt inżynieryjny z podziałem sekcji zasilania.",
-    );
+  // eslint-disable-next-line no-constant-condition
+  if (false) {
+    throw new Error("creation error... 400 Bad Request");
   }
 
-  return { ...config, id: Date.now() };
+  return data;
 };

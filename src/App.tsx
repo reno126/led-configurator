@@ -31,13 +31,13 @@ export function App() {
     onModuleChange: setActiveModule,
   });
 
-  const isInitialLoad = activeModule === "none";
+  const noActiveModule = activeModule === "none";
 
   return (
     <LedErrorBoundary beforeReset={clearLedConfigCache}>
       <main
         id="main-content"
-        className={isInitialLoad ? "initial-load" : "module-loaded"}
+        className={noActiveModule ? "initial-load" : "module-loaded"}
       >
         <div className="app-container">
           <header className="app-header">
@@ -73,7 +73,7 @@ export function App() {
             </button>
           </nav>
 
-          {!isInitialLoad && ActiveComponent && (
+          {!noActiveModule && ActiveComponent && (
             <section className="active-module-container">
               <ActiveComponent />
             </section>

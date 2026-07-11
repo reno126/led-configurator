@@ -7,42 +7,34 @@ import {
   lazy,
 } from "react";
 
-export interface NavigationItem<T extends string> {
-  module: T;
+export interface NavigationItem<TModule extends string> {
+  module: TModule;
   label: string;
   componentName: string;
   fallback?: ReactNode;
 }
 
-export interface UseSpaNavigationProps<T extends string> {
-  config: ReadonlyArray<NavigationItem<T>>;
-  activeModule: T;
-  onModuleChange: (module: T) => void;
+export interface UseSpaNavigationProps<TModule extends string> {
+  config: ReadonlyArray<NavigationItem<TModule>>;
+  activeModule: TModule;
+  onModuleChange: (module: TModule) => void;
   fallback?: ReactNode;
 }
 
-export type UseSpaNavigationResult<T extends string> = readonly [
-  onModuleChange: (module: T) => void,
+export type UseSpaNavigationResult<TModule extends string> = readonly [
+  onModuleChange: (module: TModule) => void,
   module: ComponentType<Record<string, never>> | null,
 ];
 
-/**
- * A custom hook for SPA navigation using React's useTransition and dynamic lazy loading.
- * It accepts component names as strings, lazy-loads them from the `@/app` directory,
- * and wraps them in a Suspense boundary.
- *
- * @param props Configuration and state details
- * @returns A tuple containing the change handler and the active module component reference
- */
-export function useSpaNavigation<T extends string>({
+export function useSpaNavigation<TModule extends string>({
   config,
   activeModule,
   onModuleChange,
   fallback: globalFallback,
-}: UseSpaNavigationProps<T>): UseSpaNavigationResult<T> {
+}: UseSpaNavigationProps<TModule>): UseSpaNavigationResult<TModule> {
   const [, startTransition] = useTransition();
 
-  const handleModuleChange = (newModule: T) => {
+  const handleModuleChange = (newModule: TModule) => {
     startTransition(() => {
       onModuleChange(newModule);
     });
@@ -51,7 +43,6 @@ export function useSpaNavigation<T extends string>({
   const activeItem = config.find((item) => item.module === activeModule);
   const activeFallback = activeItem?.fallback ?? globalFallback ?? null;
 
-  // Dynamically load the component using React.lazy based on the component name
   const LazyComponent = useMemo(() => {
     if (!activeItem) return null;
 
@@ -63,7 +54,6 @@ export function useSpaNavigation<T extends string>({
           string,
           ComponentType<Record<string, never>>
         >;
-        // Support both named export matching componentName and default export
         const component = mod[componentName] || mod.default;
         if (!component) {
           throw new Error(
@@ -75,7 +65,6 @@ export function useSpaNavigation<T extends string>({
     );
   }, [activeItem]);
 
-  // Wrap the lazy-loaded component in a Suspense boundary
   const ModuleWrapper = useMemo(() => {
     if (!LazyComponent) return null;
 

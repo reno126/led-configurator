@@ -1,18 +1,19 @@
-import { anyToError } from "@/utils/anyToError";
-import { NetworkError } from "@/utils/errors";
-
 export type HttpMethod = "GET" | "POST";
 
 export type ApiOptions = Omit<RequestInit, "method" | "body">;
 
+export type ApiResponse<TResponse> =
+  | { success: true; data: TResponse }
+  | { success: false; error: string };
+
 export type GetFetcher<TResponse> = (
   options?: ApiOptions,
-) => Promise<TResponse>;
+) => Promise<ApiResponse<TResponse>>;
 
 export type PostFetcher<TResponse, TBody> = (
   body: TBody,
   options?: ApiOptions,
-) => Promise<TResponse>;
+) => Promise<ApiResponse<TResponse>>;
 
 const requestSetup: Record<
   HttpMethod,
@@ -30,7 +31,7 @@ const requestSetup: Record<
   }),
 };
 
-export function apiFactory<TResponse>(
+export function apiFactory<TResponse = unknown>(
   method: "GET",
   url: string,
 ): GetFetcher<TResponse>;
@@ -43,7 +44,7 @@ export function apiFactory(method: HttpMethod, url: string) {
   return async (
     bodyOrOptions?: unknown,
     options?: ApiOptions,
-  ): Promise<unknown> => {
+  ): Promise<ApiResponse<unknown>> => {
     try {
       const finalOptions: RequestInit = {
         ...requestSetup[method](bodyOrOptions, options),
@@ -54,17 +55,17 @@ export function apiFactory(method: HttpMethod, url: string) {
 
       if (!response.ok) {
         const message = await response.text();
-        throw new NetworkError(
-          message || response.statusText,
-          { context: `fetch.${method.toLowerCase()}` },
-          response.status,
-        );
+        return { success: false, error: message || response.statusText };
       }
 
-      return await response.json();
+      const data = await response.json();
+      return { success: true, data };
     } catch (error) {
       console.error(error);
-      throw anyToError(error);
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : String(error),
+      };
     }
   };
 }

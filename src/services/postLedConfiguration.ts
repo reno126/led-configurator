@@ -29,16 +29,11 @@ export async function postLedConfiguration(
     controller,
   };
 
-  try {
-    const data = await saveLedSystem(payload);
-    return { success: true, data };
-  } catch (error) {
-    return {
-      success: false,
-      error:
-        error instanceof Error
-          ? error?.message
-          : "Unexpecter error during save Led system",
-    };
+  const result = await saveLedSystem(payload);
+
+  if (!result.success) {
+    return { success: false, error: result.error };
   }
+
+  return { success: true, data: result.data };
 }

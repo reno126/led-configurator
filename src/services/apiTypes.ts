@@ -12,3 +12,7 @@ export interface LedSystemPayload {
   tabeLenght?: number;
   controller?: string[];
 }
+
+export interface LedSystemResponse extends LedSystemPayload {
+  id: number;
+}

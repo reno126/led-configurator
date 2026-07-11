@@ -1,6 +1,6 @@
 import type { FormValues } from "@/app/LedForm";
 import { apiFactory } from "@/infrastructure/apiFactory";
-import type { LedSystemPayload } from "@/services/apiTypes";
+import type { LedSystemPayload, LedSystemResponse } from "@/services/apiTypes";
 
 export interface ActionState {
   success: boolean;
@@ -8,7 +8,7 @@ export interface ActionState {
   error?: string | null;
 }
 
-const saveLedSystem = apiFactory<LedSystemPayload>(
+const saveLedSystem = apiFactory<LedSystemResponse, LedSystemPayload>(
   "POST",
   "https://express-js-demo-wheat.vercel.app/api/led/system",
 );

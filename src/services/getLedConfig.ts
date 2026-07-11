@@ -1,6 +1,6 @@
 import { apiPromise } from "./apiPromise";
 import { cachePromise } from "@/utils/cachePromise";
-import type { LedConfig } from "./apitypes";
+import type { LedConfig } from "./apiTypes";
 
 const ledConfigCache = cachePromise(() =>
   apiPromise<LedConfig>(

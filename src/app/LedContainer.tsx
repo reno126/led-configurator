@@ -1,8 +1,8 @@
 import { use } from "react";
 import type { FormOption } from "./LedForm";
 import { LedForm } from "./LedForm";
-import type { LedConfig } from "@/services/apitypes";
 import { getLedConfig } from "@/services/getLedConfig";
+import type { LedConfig } from "@/services/apiTypes";
 
 export function LedContainer() {
   const ledConfigPromise = getLedConfig();
@@ -11,7 +11,7 @@ export function LedContainer() {
   return (
     <div>
       <LedForm
-        controllerOptions={ledTypeOptions}
+        controllerOptions={ledControllerOptions}
         ledTypeOptions={mapRawDataToTypeOptions(ledConfig.ledTypes)}
       />
     </div>
@@ -26,7 +26,7 @@ function mapRawDataToTypeOptions(items: LedConfig["ledTypes"]): FormOption[] {
   }));
 }
 
-const ledTypeOptions = [
+const ledControllerOptions = [
   { value: "wall", label: "Wall (classic)" },
   { value: "radio", label: "Remote pilot" },
   { value: "smart", label: "Smartphone" },

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./App.css";
 import { LedErrorBoundary } from "./app/LedErrorBoundary";
 import { clearLedConfigCache } from "./services/getLedConfig";
@@ -23,12 +22,10 @@ const config: ReadonlyArray<NavigationItem<ModuleType>> = [
 ];
 
 export function App() {
-  const [activeModule, setActiveModule] = useState<ModuleType>("none");
-
-  const [handleModuleChange, ActiveComponent] = useSpaNavigation({
+  const [activeModule, handleModuleChange, ActiveComponent] = useSpaNavigation({
     config,
-    activeModule,
-    onModuleChange: setActiveModule,
+    initialModule: "none",
+    fallback: "duipa.............",
   });
 
   const noActiveModule = activeModule === "none";

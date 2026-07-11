@@ -5,6 +5,7 @@ import {
   type ReactNode,
   useMemo,
   lazy,
+  useState,
 } from "react";
 
 export interface NavigationItem<TModule extends string> {
@@ -16,27 +17,27 @@ export interface NavigationItem<TModule extends string> {
 
 export interface UseSpaNavigationProps<TModule extends string> {
   config: ReadonlyArray<NavigationItem<TModule>>;
-  activeModule: TModule;
-  onModuleChange: (module: TModule) => void;
+  initialModule: TModule;
   fallback?: ReactNode;
 }
 
 export type UseSpaNavigationResult<TModule extends string> = readonly [
+  activeModule: TModule,
   onModuleChange: (module: TModule) => void,
   module: ComponentType<Record<string, never>> | null,
 ];
 
 export function useSpaNavigation<TModule extends string>({
   config,
-  activeModule,
-  onModuleChange,
+  initialModule,
   fallback: globalFallback,
 }: UseSpaNavigationProps<TModule>): UseSpaNavigationResult<TModule> {
+  const [activeModule, setActiveModule] = useState<TModule>(initialModule);
   const [, startTransition] = useTransition();
 
   const handleModuleChange = (newModule: TModule) => {
     startTransition(() => {
-      onModuleChange(newModule);
+      setActiveModule(newModule);
     });
   };
 
@@ -77,5 +78,5 @@ export function useSpaNavigation<TModule extends string>({
     return Wrapper;
   }, [LazyComponent, activeFallback]);
 
-  return [handleModuleChange, ModuleWrapper] as const;
+  return [activeModule, handleModuleChange, ModuleWrapper] as const;
 }

@@ -2,7 +2,7 @@ import { use } from "react";
 import type { FormOption } from "./LedForm";
 import { LedForm } from "./LedForm";
 import { getLedConfig } from "@/services/getLedConfig";
-import type { LedConfig } from "@/services/apiTypes";
+import type { LedConfig } from "@/infrastructure/apiTypes";
 
 export function LedContainer() {
   const ledConfigPromise = getLedConfig();

@@ -1,12 +1,13 @@
-import { apiPromise } from "./apiPromise";
 import { cachePromise } from "@/utils/cachePromise";
-import type { LedConfig } from "./apiTypes";
+import { apiFactory } from "@/infrastructure/apiFactory";
+import type { LedConfig } from "@/infrastructure/apiTypes";
 
-const ledConfigCache = cachePromise(() =>
-  apiPromise<LedConfig>(
+const ledTypesCache = cachePromise(
+  apiFactory<LedConfig>(
+    "GET",
     "https://express-js-demo-wheat.vercel.app/api/led/config",
   ),
 );
 
-export const getLedConfig = ledConfigCache.get;
-export const clearLedConfigCache = ledConfigCache.clear;
+export const getLedConfig = ledTypesCache.get;
+export const clearLedConfigCache = ledTypesCache.clear;

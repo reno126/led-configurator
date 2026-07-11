@@ -1,4 +1,4 @@
-import React, { useActionState } from "react";
+import { useActionState } from "react";
 import { LedSubmitButton } from "./LedSubmitButton";
 import { postLedConfiguration } from "../services/postLedConfiguration";
 

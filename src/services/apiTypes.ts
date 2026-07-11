@@ -6,3 +6,9 @@ export interface LedType {
   id: string;
   name: string;
 }
+
+export interface LedSystemPayload {
+  ledType?: string;
+  tabeLenght?: number;
+  controller?: string[];
+}

@@ -1,4 +1,6 @@
-import { apiSaveConfig, type FormValues } from "@/mocks/api";
+import type { FormValues } from "@/app/LedForm";
+import { apiFactory } from "@/infrastructure/apiFactory";
+import type { LedSystemPayload } from "@/services/apiTypes";
 
 export interface ActionState {
   success: boolean;
@@ -6,16 +8,29 @@ export interface ActionState {
   error?: string | null;
 }
 
+const saveLedSystem = apiFactory<LedSystemPayload>(
+  "POST",
+  "https://express-js-demo-wheat.vercel.app/api/led/system",
+);
+
 export async function postLedConfiguration(
-  prevState: ActionState | null,
+  _prevState: ActionState | null,
   formData: FormData,
 ): Promise<ActionState> {
-  const rawData = Object.fromEntries(formData.entries());
+  //toDo: refactor into parser / validator
+  const ledType = formData.get("ledType") as string;
+  const tabeLenghtVal = formData.get("tabeLenght");
+  const tabeLenght = tabeLenghtVal ? Number(tabeLenghtVal) : undefined;
+  const controller = formData.getAll("controller") as string[];
 
-  //todo validation
+  const payload: FormValues = {
+    ledType,
+    tabeLenght,
+    controller,
+  };
 
   try {
-    const data = await apiSaveConfig(rawData);
+    const data = await saveLedSystem(payload);
     return { success: true, data };
   } catch (error) {
     return {
@@ -23,7 +38,7 @@ export async function postLedConfiguration(
       error:
         error instanceof Error
           ? error?.message
-          : "Wystąpił nieoczekiwany błąd w konfiguracji",
+          : "Unexpecter error during save Led system",
     };
   }
 }

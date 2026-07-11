@@ -2,7 +2,7 @@ import { use } from "react";
 import type { FormOption } from "./LedForm";
 import { LedForm } from "./LedForm";
 import { getLedConfig } from "@/services/getLedConfig";
-import type { LedConfig } from "@/infrastructure/apiTypes";
+import type { LedConfig } from "@/services/apiTypes";
 
 export function LedContainer() {
   const ledConfigPromise = getLedConfig();
@@ -11,14 +11,14 @@ export function LedContainer() {
   return (
     <div>
       <LedForm
-        controllerOptions={ledControllerOptions}
+        controllerOptions={staticLedControllerOptions}
         ledTypeOptions={mapRawDataToTypeOptions(ledConfig.ledTypes)}
       />
     </div>
   );
 }
 
-// raczej temp
+// toDo: optionaly data mapper can be moved to service layer
 function mapRawDataToTypeOptions(items: LedConfig["ledTypes"]): FormOption[] {
   return items.map((item) => ({
     label: item.name,
@@ -26,7 +26,7 @@ function mapRawDataToTypeOptions(items: LedConfig["ledTypes"]): FormOption[] {
   }));
 }
 
-const ledControllerOptions = [
+const staticLedControllerOptions = [
   { value: "wall", label: "Wall (classic)" },
   { value: "radio", label: "Remote pilot" },
   { value: "smart", label: "Smartphone" },

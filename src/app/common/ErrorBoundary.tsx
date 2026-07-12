@@ -1,5 +1,7 @@
 import React from "react";
 import { ErrorBoundaryBaseComponent } from "@/app/common/ErrorBoundaryBaseComponent";
+import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
+import { Button } from "@/ui/button";
 
 interface ErrorBoundaryProps {
   title?: string;
@@ -15,36 +17,23 @@ export function ErrorBoundary({
   return (
     <ErrorBoundaryBaseComponent
       fallback={(error, reset) => (
-        <div
-          style={{
-            padding: "20px",
-            border: "1px solid #f87171",
-            borderRadius: "8px",
-            backgroundColor: "#fef2f2",
-            textAlign: "center",
-          }}
-        >
-          <h4 style={{ color: "#dc2626", margin: "0 0 10px 0" }}>{title}</h4>
-          <p style={{ fontSize: "14px", margin: "0 0 15px 0" }}>
-            {error.message}
-          </p>
-          <button
+        <Card className="p-6 bg-red-100 text-center text-red-600">
+          <CardHeader>
+            <CardTitle>{title}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>{error.message}</p>
+          </CardContent>
+          <Button
             onClick={() => {
               onBeforeReset?.();
               reset();
             }}
-            style={{
-              padding: "8px 16px",
-              backgroundColor: "#dc2626",
-              color: "white",
-              border: "none",
-              borderRadius: "4px",
-              cursor: "pointer",
-            }}
+            className="mx-auto bg-red-600 hover:bg-red-700 text-white "
           >
             Try again
-          </button>
-        </div>
+          </Button>
+        </Card>
       )}
     >
       {children}

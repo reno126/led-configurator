@@ -9,7 +9,7 @@ export default function AudioContainer() {
   return (
     <>
       <H tag="h2">Audio Configurator</H>
-      {JSON.stringify(ledConfig)}
+      <p className="text-gray-400">{JSON.stringify(ledConfig)}</p>
     </>
   );
 }

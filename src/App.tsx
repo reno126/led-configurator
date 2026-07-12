@@ -4,6 +4,7 @@ import NavButtons from "./app/common/NavButtons";
 import { useLazyModules } from "./hooks/useLazyModules";
 import { clearLedConfigCache } from "./services/getLedConfig";
 import { ErrorBoundary } from "./app/common/ErrorBoundary";
+import { Card, CardContent } from "@/ui/card";
 
 const modulesConfig = [
   {
@@ -49,17 +50,16 @@ export function App() {
           </nav>
 
           <section
-            style={{
-              padding: "20px",
-              border: "1px solid #ccc",
-              opacity: isPending ? 0.5 : 1,
-            }}
+            className="w-full max-w-2xl mx-auto transition-opacity"
+            style={{ opacity: isPending ? 0.5 : 1 }}
           >
-            {!activeKey && <div>Intro</div>}
+            <CardContent className="pt-6">
+              {!activeKey && <div>Intro</div>}
 
-            <Suspense fallback={<div>Trwa wczytywanie modułu...</div>}>
-              <ActiveComponent />
-            </Suspense>
+              <Suspense fallback={<div>Trwa wczytywanie modułu...</div>}>
+                <ActiveComponent />
+              </Suspense>
+            </CardContent>
           </section>
         </div>
       </main>

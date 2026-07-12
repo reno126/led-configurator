@@ -1,3 +1,4 @@
+import { Button } from "@/ui/button";
 import type { ReactNode } from "react";
 
 interface Config<TKey extends string> {
@@ -16,9 +17,13 @@ export default function NavButtons<TKey extends string>(
   return (
     <div>
       {props.config.map(({ key, label }) => (
-        <button key={key} onClick={() => props.handleNavChange(key)}>
+        <Button
+          key={key}
+          onClick={() => props.handleNavChange(key)}
+          variant="secondary"
+        >
           {label}
-        </button>
+        </Button>
       ))}
     </div>
   );

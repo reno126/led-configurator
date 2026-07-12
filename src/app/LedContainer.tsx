@@ -4,7 +4,7 @@ import { LedForm } from "./LedForm";
 import { getLedConfig } from "@/services/getLedConfig";
 import type { LedConfig } from "@/services/apiTypes";
 
-export function LedContainer() {
+export default function LedContainer() {
   const ledConfigPromise = getLedConfig();
   const ledConfig = use(ledConfigPromise);
 

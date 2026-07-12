@@ -1,55 +1,38 @@
 import "./App.css";
 import { LedErrorBoundary } from "./app/LedErrorBoundary";
 import { clearLedConfigCache } from "./services/getLedConfig";
-import {
-  useSpaNavigation,
-  type NavigationItem,
-} from "./hooks/useSpaNavigation";
+import { useLazyModules } from "./hooks/useLazyModules";
 
-type ModuleType = "none" | "led" | "audio";
-
-const config: ReadonlyArray<NavigationItem<ModuleType>> = [
+const config = [
   {
-    module: "led",
+    componentKey: "led",
     label: "LED Configurator",
-    componentName: "LedContainer",
+    importer: () => import("@/app/LedContainer"),
   },
   {
-    module: "audio",
+    componentKey: "audio",
     label: "Audio Configurator",
-    componentName: "AudioConfigurator",
+    importer: () => import("@/app/AudioConfigurator"),
   },
-];
+] as const;
 
 export function App() {
-  const [activeModule, handleModuleChange, ActiveComponent] = useSpaNavigation({
-    config,
-    initialModule: "none",
-    fallback: "duipa.............",
-  });
-
-  const noActiveModule = activeModule === "none";
-
+  const {
+    activeKey,
+    handleComponentChange,
+    Component: ActiveConfigurator,
+    isPending,
+  } = useLazyModules(config);
   return (
     <LedErrorBoundary beforeReset={clearLedConfigCache}>
-      <main
-        id="main-content"
-        className={noActiveModule ? "initial-load" : "module-loaded"}
-      >
+      <main id="main-content" className="module-loaded">
         <div className="app-container">
-          <header className="app-header">
-            <h1
-              onClick={() => handleModuleChange("none")}
-              className="app-title"
-            >
-              LED Configurator
-            </h1>
-          </header>
+          <h1 className="app-title">LED Configurator</h1>
 
           <nav className="nav-deck">
             <button
-              className={`nav-card ${activeModule === "led" ? "active" : ""}`}
-              onClick={() => handleModuleChange("led")}
+              className={`nav-card ${activeKey === "led" ? "active" : ""}`}
+              onClick={() => handleComponentChange("led")}
             >
               <div className="nav-card-icon">💡</div>
               <div className="nav-card-info">
@@ -59,8 +42,8 @@ export function App() {
             </button>
 
             <button
-              className={`nav-card ${activeModule === "audio" ? "active" : ""}`}
-              onClick={() => handleModuleChange("audio")}
+              className={`nav-card ${activeKey === "audio" ? "active" : ""}`}
+              onClick={() => handleComponentChange("audio")}
             >
               <div className="nav-card-icon">🎵</div>
               <div className="nav-card-info">
@@ -70,11 +53,15 @@ export function App() {
             </button>
           </nav>
 
-          {!noActiveModule && ActiveComponent && (
-            <section className="active-module-container">
-              <ActiveComponent />
-            </section>
-          )}
+          <div
+            style={{
+              padding: "20px",
+              border: "1px solid #ccc",
+              opacity: isPending ? 0.5 : 1,
+            }}
+          >
+            <ActiveConfigurator />
+          </div>
         </div>
       </main>
     </LedErrorBoundary>

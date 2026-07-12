@@ -1,9 +1,8 @@
-import React, {
+import {
   useState,
   useTransition,
   lazy,
   useMemo,
-  Suspense,
   type ComponentType,
 } from "react";
 
@@ -14,8 +13,7 @@ export interface ModuleConfig<TModule extends string> {
 
 export function useLazyModules<TModule extends string>(
   config: readonly ModuleConfig<TModule>[],
-  initialKey: NoInfer<TModule> | null = null,
-  fallback: React.ReactNode = null,
+  initialKey: TModule | null = null,
 ) {
   const [activeKey, setActiveKey] = useState<TModule | null>(initialKey);
   const [isPending, startTransition] = useTransition();
@@ -28,30 +26,18 @@ export function useLazyModules<TModule extends string>(
     return map;
   }, [config]);
 
-  const handleComponentChange = (key: NoInfer<TModule> | null) => {
+  const handleModuleChange = (key: TModule | null) => {
     startTransition(() => {
       setActiveKey(key);
     });
   };
 
-  const ActiveComponent = activeKey ? lazyComponentsMap[activeKey] : null;
-
-  const Element = useMemo(() => {
-    if (!ActiveComponent) {
-      return null;
-    }
-
-    return (
-      <Suspense fallback={fallback}>
-        <ActiveComponent />
-      </Suspense>
-    );
-  }, [ActiveComponent, fallback]);
+  const ActiveComponent = activeKey ? lazyComponentsMap[activeKey] : () => null;
 
   return {
     activeKey,
-    handleComponentChange,
-    Element,
+    handleModuleChange,
+    component: ActiveComponent,
     isPending,
   };
 }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import "./App.css";
 import NavButtons from "./app/common/NavButtons";
 import { LedErrorBoundary } from "./app/led/LedErrorBoundary";
@@ -27,10 +28,13 @@ const navConfig = [
 ] as const;
 
 export function App() {
-  const { activeKey, handleComponentChange, Element, isPending } =
-    useLazyModules(modulesConfig);
+  const {
+    activeKey,
+    component: ActiveComponent,
+    handleModuleChange,
+    isPending,
+  } = useLazyModules(modulesConfig);
 
-  console.log(activeKey, isPending);
   return (
     <LedErrorBoundary beforeReset={clearLedConfigCache}>
       <main id="main-content" className="module-loaded">
@@ -40,19 +44,23 @@ export function App() {
           <nav>
             <NavButtons
               config={navConfig}
-              handleNavChange={handleComponentChange}
+              handleNavChange={handleModuleChange}
             />
           </nav>
 
-          <div
+          <section
             style={{
               padding: "20px",
               border: "1px solid #ccc",
               opacity: isPending ? 0.5 : 1,
             }}
           >
-            {Element}
-          </div>
+            {!activeKey && <div>Intro</div>}
+
+            <Suspense fallback={<div>Trwa wczytywanie modułu...</div>}>
+              <ActiveComponent />
+            </Suspense>
+          </section>
         </div>
       </main>
     </LedErrorBoundary>

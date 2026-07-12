@@ -1,56 +1,47 @@
 import "./App.css";
-import { LedErrorBoundary } from "./app/LedErrorBoundary";
-import { clearLedConfigCache } from "./services/getLedConfig";
+import NavButtons from "./app/common/NavButtons";
+import { LedErrorBoundary } from "./app/led/LedErrorBoundary";
 import { useLazyModules } from "./hooks/useLazyModules";
+import { clearLedConfigCache } from "./services/getLedConfig";
 
-const config = [
+const modulesConfig = [
   {
     componentKey: "led",
-    label: "LED Configurator",
-    importer: () => import("@/app/LedContainer"),
+    importer: () => import("@/app/led/LedContainer"),
   },
   {
     componentKey: "audio",
+    importer: () => import("@/app/audio/AudioConfigurator"),
+  },
+] as const;
+
+const navConfig = [
+  {
+    key: "led",
+    label: "Led Configurator",
+  },
+  {
+    key: "audio",
     label: "Audio Configurator",
-    importer: () => import("@/app/AudioConfigurator"),
   },
 ] as const;
 
 export function App() {
-  const {
-    activeKey,
-    handleComponentChange,
-    Component: ActiveConfigurator,
-    isPending,
-  } = useLazyModules(config);
+  const { activeKey, handleComponentChange, Element, isPending } =
+    useLazyModules(modulesConfig);
+
+  console.log(activeKey, isPending);
   return (
     <LedErrorBoundary beforeReset={clearLedConfigCache}>
       <main id="main-content" className="module-loaded">
         <div className="app-container">
           <h1 className="app-title">LED Configurator</h1>
 
-          <nav className="nav-deck">
-            <button
-              className={`nav-card ${activeKey === "led" ? "active" : ""}`}
-              onClick={() => handleComponentChange("led")}
-            >
-              <div className="nav-card-icon">💡</div>
-              <div className="nav-card-info">
-                <h3>Konfigurator LED</h3>
-                <p>Skonfiguruj oświetlenie LED dla swojego urządzenia</p>
-              </div>
-            </button>
-
-            <button
-              className={`nav-card ${activeKey === "audio" ? "active" : ""}`}
-              onClick={() => handleComponentChange("audio")}
-            >
-              <div className="nav-card-icon">🎵</div>
-              <div className="nav-card-info">
-                <h3>Konfigurator Audio</h3>
-                <p>Dostosuj parametry i wyjścia dźwiękowe</p>
-              </div>
-            </button>
+          <nav>
+            <NavButtons
+              config={navConfig}
+              handleNavChange={handleComponentChange}
+            />
           </nav>
 
           <div
@@ -60,7 +51,7 @@ export function App() {
               opacity: isPending ? 0.5 : 1,
             }}
           >
-            <ActiveConfigurator />
+            {Element}
           </div>
         </div>
       </main>

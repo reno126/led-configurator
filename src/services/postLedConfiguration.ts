@@ -1,4 +1,4 @@
-import type { FormValues } from "@/app/LedForm";
+import type { FormValues } from "@/app/led/LedForm";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import type { LedSystemPayload, LedSystemResponse } from "@/services/apiTypes";
 

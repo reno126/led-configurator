@@ -1,5 +1,5 @@
 import React from "react";
-import { ErrorBoundaryClass } from "../errors/ErrorBoundaryClass";
+import { ErrorBoundaryClass } from "@/errors/ErrorBoundaryClass";
 
 interface LedErrorBoundaryProps {
   title?: string;

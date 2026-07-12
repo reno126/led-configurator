@@ -9,7 +9,6 @@ import React, {
 
 export interface ModuleConfig<TModule extends string> {
   componentKey: TModule;
-  label: string;
   importer: () => Promise<{ default: ComponentType<unknown> }>;
 }
 
@@ -37,24 +36,22 @@ export function useLazyModules<TModule extends string>(
 
   const ActiveComponent = activeKey ? lazyComponentsMap[activeKey] : null;
 
-  const Component = useMemo(() => {
-    return function SuspenseWrapper(props: Record<string, unknown>) {
-      if (!ActiveComponent) {
-        return null;
-      }
+  const Element = useMemo(() => {
+    if (!ActiveComponent) {
+      return null;
+    }
 
-      return (
-        <Suspense fallback={fallback}>
-          <ActiveComponent {...props} />
-        </Suspense>
-      );
-    };
+    return (
+      <Suspense fallback={fallback}>
+        <ActiveComponent />
+      </Suspense>
+    );
   }, [ActiveComponent, fallback]);
 
   return {
     activeKey,
     handleComponentChange,
-    Component,
+    Element,
     isPending,
   };
 }

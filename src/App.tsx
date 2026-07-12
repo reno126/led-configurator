@@ -4,7 +4,8 @@ import NavButtons from "./app/common/NavButtons";
 import { useLazyModules } from "./hooks/useLazyModules";
 import { clearLedConfigCache } from "./services/getLedConfig";
 import { ErrorBoundary } from "./app/common/ErrorBoundary";
-import { Card, CardContent } from "@/ui/card";
+import { Card } from "@/ui/card";
+import { H } from "./ui/typography";
 
 const modulesConfig = [
   {
@@ -13,7 +14,7 @@ const modulesConfig = [
   },
   {
     componentKey: "audio",
-    importer: () => import("@/app/audio/AudioConfigurator"),
+    importer: () => import("@/app/audio/AudioContainer"),
   },
 ] as const;
 
@@ -40,7 +41,7 @@ export function App() {
     <ErrorBoundary onBeforeReset={clearLedConfigCache}>
       <main id="main-content" className="module-loaded">
         <div className="app-container">
-          <h1 className="app-title">LED Configurator</h1>
+          <H tag="h1">Multi Configurator</H>
 
           <nav>
             <NavButtons
@@ -53,13 +54,13 @@ export function App() {
             className="w-full max-w-2xl mx-auto transition-opacity"
             style={{ opacity: isPending ? 0.5 : 1 }}
           >
-            <CardContent className="pt-6">
+            <Card className="max-w-lg mx-auto text-left px-6">
               {!activeKey && <div>Intro</div>}
 
-              <Suspense fallback={<div>Trwa wczytywanie modułu...</div>}>
+              <Suspense fallback={<div>Loading module...</div>}>
                 <ActiveComponent />
               </Suspense>
-            </CardContent>
+            </Card>
           </section>
         </div>
       </main>

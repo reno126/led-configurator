@@ -1,9 +1,15 @@
 import { getSlowSampleData } from "@/services/getSlowSampleData";
+import { H } from "@/ui/typography";
 import { use } from "react";
 
-export default function AudioConfigurator() {
+export default function AudioContainer() {
   const ledConfigPromise = getSlowSampleData();
   const ledConfig = use(ledConfigPromise);
 
-  return <div>Audio Configurator{JSON.stringify(ledConfig)}</div>;
+  return (
+    <>
+      <H tag="h2">Audio Configurator</H>
+      {JSON.stringify(ledConfig)}
+    </>
+  );
 }

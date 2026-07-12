@@ -2,18 +2,20 @@ import { use } from "react";
 import { LedForm, type FormOption } from "@/app/led/LedForm";
 import { getLedConfig } from "@/services/getLedConfig";
 import type { LedConfig } from "@/services/apiTypes";
+import { H } from "@/ui/typography";
 
 export default function LedContainer() {
   const ledConfigPromise = getLedConfig();
   const ledConfig = use(ledConfigPromise);
 
   return (
-    <div>
+    <>
+      <H tag="h2">Led Configurator</H>
       <LedForm
         controllerOptions={staticLedControllerOptions}
         ledTypeOptions={mapRawDataToTypeOptions(ledConfig.ledTypes)}
       />
-    </div>
+    </>
   );
 }
 

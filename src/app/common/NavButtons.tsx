@@ -15,7 +15,7 @@ export default function NavButtons<TKey extends string>(
   props: NavigationProps<TKey>,
 ) {
   return (
-    <div>
+    <div className="space-y-2 space-x-4">
       {props.config.map(({ key, label }) => (
         <Button
           key={key}

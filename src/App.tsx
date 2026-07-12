@@ -38,7 +38,7 @@ export function App() {
   } = useLazyModules(modulesConfig);
 
   return (
-    <ErrorBoundary onBeforeReset={clearLedConfigCache}>
+    <div className="max-w-lg mx-auto space-y-8 p-4">
       <H tag="h1">Multi Configurator</H>
       <header>
         <nav>
@@ -46,19 +46,21 @@ export function App() {
         </nav>
       </header>
       <main>
-        <Card
-          className={cn(
-            "max-w-lg mx-auto text-left px-6 transition-opacity",
-            isPending ? "opacity-50" : "opacity-100",
-          )}
-        >
-          {!activeKey && <div>Intro</div>}
+        <ErrorBoundary onBeforeReset={clearLedConfigCache}>
+          <Card
+            className={cn(
+              "max-w-lg text-left px-6 transition-opacity",
+              isPending ? "opacity-50" : "opacity-100",
+            )}
+          >
+            {!activeKey && <div>Intro</div>}
 
-          <Suspense fallback={<div>Loading module...</div>}>
-            <ActiveComponent />
-          </Suspense>
-        </Card>
+            <Suspense fallback={<div>Loading module...</div>}>
+              <ActiveComponent />
+            </Suspense>
+          </Card>
+        </ErrorBoundary>
       </main>
-    </ErrorBoundary>
+    </div>
   );
 }

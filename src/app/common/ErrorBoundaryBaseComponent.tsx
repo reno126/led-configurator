@@ -10,7 +10,7 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
-export class ErrorBoundaryClass extends React.Component<
+export class ErrorBoundaryBaseComponent extends React.Component<
   ErrorBoundaryProps,
   ErrorBoundaryState
 > {

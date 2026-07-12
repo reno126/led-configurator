@@ -1,10 +1,10 @@
-export function cachePromise<T, Args extends []>(
-  factory: (...args: Args) => Promise<T>,
+export function cachePromise<TPromise, Args extends []>(
+  factory: (...args: Args) => Promise<TPromise>,
 ) {
-  let cached: Promise<T> | null = null;
+  let cached: Promise<TPromise> | null = null;
 
   return {
-    get: (...args: Args): Promise<T> => {
+    get: (...args: Args): Promise<TPromise> => {
       if (!cached) {
         cached = factory(...args);
       }

@@ -1,4 +1,4 @@
-export class BaseError extends Error {
+class BaseError extends Error {
   public readonly context?: string;
   constructor(
     message: string,
@@ -14,6 +14,15 @@ export class BaseError extends Error {
 }
 
 export class GetLedConfigError extends BaseError {
+  constructor(
+    message: string,
+    options: { cause?: Error; context?: string } = {},
+  ) {
+    super(message, options);
+  }
+}
+
+export class GetSlowSampleDataError extends BaseError {
   constructor(
     message: string,
     options: { cause?: Error; context?: string } = {},

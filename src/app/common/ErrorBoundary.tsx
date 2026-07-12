@@ -1,19 +1,19 @@
 import React from "react";
-import { ErrorBoundaryClass } from "@/errors/ErrorBoundaryClass";
+import { ErrorBoundaryBaseComponent } from "@/app/common/ErrorBoundaryBaseComponent";
 
-interface LedErrorBoundaryProps {
+interface ErrorBoundaryProps {
   title?: string;
-  beforeReset?: () => void;
+  onBeforeReset?: () => void;
   children: React.ReactNode;
 }
 
-export function LedErrorBoundary({
+export function ErrorBoundary({
   title = "Błąd pobierania danych",
-  beforeReset,
+  onBeforeReset,
   children,
-}: LedErrorBoundaryProps) {
+}: ErrorBoundaryProps) {
   return (
-    <ErrorBoundaryClass
+    <ErrorBoundaryBaseComponent
       fallback={(error, reset) => (
         <div
           style={{
@@ -30,7 +30,7 @@ export function LedErrorBoundary({
           </p>
           <button
             onClick={() => {
-              beforeReset?.();
+              onBeforeReset?.();
               reset();
             }}
             style={{
@@ -48,6 +48,6 @@ export function LedErrorBoundary({
       )}
     >
       {children}
-    </ErrorBoundaryClass>
+    </ErrorBoundaryBaseComponent>
   );
 }

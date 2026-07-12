@@ -1,7 +1,7 @@
 import { cachePromise } from "@/utils/cachePromise";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import type { LedConfig } from "@/services/apiTypes";
-import { GetLedConfigError } from "./errors";
+import { GetLedConfigError } from "@/errors/apiErrors";
 
 const fetchLedConfig = apiFactory<LedConfig>(
   "GET",

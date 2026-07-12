@@ -1,5 +1,5 @@
 import { useActionState } from "react";
-import { LedSubmitButton } from "./LedSubmitButton";
+import { LedSubmitButton } from "@/app/led/LedSubmitButton";
 import { postLedConfiguration } from "@/services/postLedConfiguration";
 
 export interface FormOption {

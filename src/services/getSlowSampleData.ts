@@ -1,6 +1,6 @@
 import { cachePromise } from "@/utils/cachePromise";
 import { apiFactory } from "@/infrastructure/apiFactory";
-import { GetLedConfigError } from "./errors";
+import { GetSlowSampleDataError } from "@/errors/apiErrors";
 
 const fetchLedConfig = apiFactory<unknown>(
   "GET",
@@ -11,7 +11,7 @@ const ledTypesCache = cachePromise(async () => {
   const result = await fetchLedConfig();
 
   if (!result.success) {
-    throw new GetLedConfigError(result.error, {
+    throw new GetSlowSampleDataError(result.error, {
       context: "fetching Led Config",
     });
   }

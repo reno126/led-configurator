@@ -1,6 +1,5 @@
 import { use } from "react";
-import type { FormOption } from "./LedForm";
-import { LedForm } from "./LedForm";
+import { LedForm, type FormOption } from "@/app/led/LedForm";
 import { getLedConfig } from "@/services/getLedConfig";
 import type { LedConfig } from "@/services/apiTypes";
 

@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import "./App.css";
 import NavButtons from "./app/common/NavButtons";
-import { LedErrorBoundary } from "./app/led/LedErrorBoundary";
 import { useLazyModules } from "./hooks/useLazyModules";
 import { clearLedConfigCache } from "./services/getLedConfig";
+import { ErrorBoundary } from "./app/common/ErrorBoundary";
 
 const modulesConfig = [
   {
@@ -36,7 +36,7 @@ export function App() {
   } = useLazyModules(modulesConfig);
 
   return (
-    <LedErrorBoundary beforeReset={clearLedConfigCache}>
+    <ErrorBoundary onBeforeReset={clearLedConfigCache}>
       <main id="main-content" className="module-loaded">
         <div className="app-container">
           <h1 className="app-title">LED Configurator</h1>
@@ -63,6 +63,6 @@ export function App() {
           </section>
         </div>
       </main>
-    </LedErrorBoundary>
+    </ErrorBoundary>
   );
 }

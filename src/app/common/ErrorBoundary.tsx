@@ -8,7 +8,7 @@ interface ErrorBoundaryProps {
 }
 
 export function ErrorBoundary({
-  title = "Błąd pobierania danych",
+  title = "Data loading error",
   onBeforeReset,
   children,
 }: ErrorBoundaryProps) {
@@ -42,7 +42,7 @@ export function ErrorBoundary({
               cursor: "pointer",
             }}
           >
-            Spróbuj ponownie
+            Try again
           </button>
         </div>
       )}

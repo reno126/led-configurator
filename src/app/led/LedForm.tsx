@@ -56,7 +56,7 @@ export function LedForm({
           required
         >
           <SelectTrigger id="ledType">
-            <SelectValue placeholder="Wybierz typ LED..." />
+            <SelectValue placeholder="Select LED type..." />
           </SelectTrigger>
           <SelectContent>
             {ledTypeOptions.map((opt) => (
@@ -108,13 +108,13 @@ export function LedForm({
 
       {state?.success && (
         <p className="text-emerald-600 font-medium text-center">
-          Sukces! Zapisano konfigurację.
+          Success! Configuration saved.
         </p>
       )}
 
       {state?.error && (
         <p className="text-destructive font-medium text-center">
-          Błąd: {state.error}
+          Error: {state.error}
         </p>
       )}
     </form>

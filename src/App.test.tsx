@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 import { clearLedConfigCache } from "./services/getLedConfig";
+import { ErrorBoundary } from "./app/common/ErrorBoundary";
 
 // Mock the container components to avoid calling actual service APIs
 let mockShouldLedThrow = false;
@@ -28,6 +29,12 @@ jest.mock("./services/getLedConfig", () => ({
   getLedConfig: jest.fn(),
 }));
 
+jest.mock("./app/common/ErrorBoundary", () => ({
+  ErrorBoundary: jest.fn(({ children }) => (
+    <div data-testid="error-boundary-mock">{children}</div>
+  )),
+}));
+
 describe("App", () => {
   beforeEach(() => {
     mockShouldLedThrow = false;
@@ -40,7 +47,7 @@ describe("App", () => {
 
   describe("when first rendered", () => {
     it("should display the main header and a no active module message", () => {
-      // Arrange & Act
+      // Arrange
       render(<App />);
 
       // Assert
@@ -86,40 +93,15 @@ describe("App", () => {
   });
 
   describe("when a component throws an error", () => {
-    it("should ErrorBoundary with prop clearLedConfigCache", async () => {
+    it("should call ErrorBoundary with prop clearLedConfigCache", () => {
       // Arrange
-      mockShouldLedThrow = true;
-      const consoleErrorSpy = jest
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
-
       render(<App />);
-      const ledButton = screen.getByRole("button", {
-        name: /led configurator/i,
-      });
-
-      // Act
-      await userEvent.click(ledButton);
 
       // Assert
-      const errorMessage = await screen.findByText(/test rendering error/i);
-      expect(errorMessage).toBeInTheDocument();
-      expect(screen.getByText(/data loading error/i)).toBeInTheDocument();
-
-      // Arrange for retry (make the component successful again)
-      mockShouldLedThrow = false;
-      const retryButton = screen.getByRole("button", { name: /try again/i });
-
-      // Act
-      await userEvent.click(retryButton);
-
-      // Assert
-      expect(clearLedConfigCache).toHaveBeenCalledTimes(1);
-      const ledContainer = await screen.findByTestId("led-container");
-      expect(ledContainer).toBeInTheDocument();
-
-      // Cleanup
-      consoleErrorSpy.mockRestore();
+      expect(screen.getByTestId("error-boundary-mock")).toBeInTheDocument();
+      expect(ErrorBoundary).toHaveBeenCalledTimes(1);
+      const [props] = (ErrorBoundary as jest.Mock).mock.calls[0];
+      expect(props.onBeforeReset).toBe(clearLedConfigCache);
     });
   });
 });

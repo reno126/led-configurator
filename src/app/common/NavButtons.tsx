@@ -9,6 +9,7 @@ interface Config<TKey extends string> {
 interface NavigationProps<TKey extends string> {
   config: readonly Config<TKey>[];
   handleNavChange: (key: TKey) => void;
+  activeKey?: TKey;
 }
 
 export default function NavButtons<TKey extends string>(
@@ -20,7 +21,8 @@ export default function NavButtons<TKey extends string>(
         <Button
           key={key}
           onClick={() => props.handleNavChange(key)}
-          variant="secondary"
+          variant={props.activeKey === key ? "default" : "secondary"}
+          aria-current={props.activeKey === key ? "page" : undefined}
         >
           {label}
         </Button>

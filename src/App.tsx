@@ -48,7 +48,11 @@ export function App() {
       <H tag="h1">Multi Configurator</H>
       <header>
         <nav>
-          <NavButtons config={navConfig} handleNavChange={handleModuleChange} />
+          <NavButtons
+            config={navConfig}
+            handleNavChange={handleModuleChange}
+            activeKey={activeKey ?? undefined}
+          />
         </nav>
       </header>
       <main>

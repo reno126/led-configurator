@@ -107,13 +107,13 @@ export function LedForm({
       <LedSubmitButton pending={isPending} />
 
       {state?.success && (
-        <p className="text-emerald-600 font-medium text-center">
+        <p role="status" className="text-emerald-600 font-medium text-center">
           Success! Configuration saved.
         </p>
       )}
 
       {state?.error && (
-        <p className="text-destructive font-medium text-center">
+        <p role="alert" className="text-destructive font-medium text-center">
           Error: {state.error}
         </p>
       )}

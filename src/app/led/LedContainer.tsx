@@ -1,8 +1,8 @@
 import { use } from "react";
 import { LedForm, type FormOption } from "@/app/led/LedForm";
 import { getLedConfig } from "@/services/getLedConfig";
-import type { LedConfig } from "@/services/apiTypes";
 import { H } from "@/ui/typography";
+import { mapRawDataToTypeOptions } from "@/services/ledConfigMapper";
 
 const ledConfigPromise = getLedConfig();
 
@@ -18,14 +18,6 @@ export default function LedContainer() {
       />
     </>
   );
-}
-
-// toDo: optionaly data mapper can be moved to service layer
-function mapRawDataToTypeOptions(items: LedConfig["ledTypes"]): FormOption[] {
-  return items.map((item) => ({
-    label: item.name,
-    value: item.id,
-  }));
 }
 
 const staticLedControllerOptions = [

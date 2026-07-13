@@ -4,7 +4,6 @@ import { App } from "./App";
 import { clearLedConfigCache } from "./services/getLedConfig";
 import { ErrorBoundary } from "./app/common/ErrorBoundary";
 
-// Mock the container components to avoid calling actual service APIs
 let mockShouldLedThrow = false;
 
 jest.mock("@/app/led/LedContainer", () => ({

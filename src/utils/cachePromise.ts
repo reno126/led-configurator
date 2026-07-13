@@ -6,7 +6,10 @@ export function cachePromise<TPromise, Args extends []>(
   return {
     get: (...args: Args): Promise<TPromise> => {
       if (!cached) {
-        cached = factory(...args);
+        cached = factory(...args).catch((err) => {
+          cached = null;
+          throw err;
+        });
       }
       return cached;
     },

@@ -2,7 +2,7 @@ class BaseError extends Error {
   public readonly context?: string;
   constructor(
     message: string,
-    options: { cause?: Error; context?: string } = {},
+    options: { cause?: unknown; context?: string } = {},
   ) {
     const { cause, context } = options;
 
@@ -13,20 +13,6 @@ class BaseError extends Error {
   }
 }
 
-export class GetLedConfigError extends BaseError {
-  constructor(
-    message: string,
-    options: { cause?: Error; context?: string } = {},
-  ) {
-    super(message, options);
-  }
-}
+export class GetLedConfigError extends BaseError {}
 
-export class GetSlowSampleDataError extends BaseError {
-  constructor(
-    message: string,
-    options: { cause?: Error; context?: string } = {},
-  ) {
-    super(message, options);
-  }
-}
+export class GetSlowSampleDataError extends BaseError {}

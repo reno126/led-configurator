@@ -4,7 +4,7 @@ import { useLazyModules } from "./hooks/useLazyModules";
 import { ErrorBoundary } from "./app/common/ErrorBoundary";
 import { Card } from "@/ui/card";
 import { H } from "./ui/typography";
-import { cn } from "@/utils/utils";
+import { cn } from "@/utils/cn";
 
 const modulesConfig = [
   {

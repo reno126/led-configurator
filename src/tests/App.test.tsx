@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { App } from "./App";
-import { ErrorBoundary } from "./app/common/ErrorBoundary";
+import { App } from "@/App";
+import { ErrorBoundary } from "@/app/common/ErrorBoundary";
 
 let mockShouldLedThrow = false;
 
@@ -22,11 +22,11 @@ jest.mock("@/app/audio/AudioContainer", () => ({
   ),
 }));
 
-jest.mock("./services/getLedConfig", () => ({
+jest.mock("../services/getLedConfig", () => ({
   getLedConfig: jest.fn(),
 }));
 
-jest.mock("./app/common/ErrorBoundary", () => ({
+jest.mock("../app/common/ErrorBoundary", () => ({
   ErrorBoundary: jest.fn(({ children }) => (
     <div data-testid="error-boundary-mock">{children}</div>
   )),

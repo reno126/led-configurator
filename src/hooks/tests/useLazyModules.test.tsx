@@ -1,6 +1,6 @@
 import { render, screen, renderHook, act } from "@testing-library/react";
 import { ComponentType, Suspense } from "react";
-import { useLazyModules } from "./useLazyModules";
+import { useLazyModules } from "../useLazyModules";
 
 const mockConfig = [
   {

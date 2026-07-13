@@ -1,4 +1,4 @@
-import { apiFactory } from "./apiFactory";
+import { apiFactory } from "../apiFactory";
 
 describe("apiFactory", () => {
   const url = "https://api.example.com/data";

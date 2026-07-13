@@ -29,8 +29,12 @@ const navConfig = [
   },
 ] as const;
 
-const NoActiveModule = <div>No configurator selected</div>;
-const SuspenseFallback = <div>Loading module...</div>;
+const NoActiveModule = (
+  <div data-testid="noActiveModule">No configurator selected</div>
+);
+const SuspenseFallback = (
+  <div data-testid="fallbackLoading">Loading module...</div>
+);
 
 export function App() {
   const {

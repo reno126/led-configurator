@@ -2,8 +2,9 @@ import { getSlowSampleData } from "@/services/getSlowSampleData";
 import { H } from "@/ui/typography";
 import { use } from "react";
 
+const ledConfigPromise = getSlowSampleData();
+
 export default function AudioContainer() {
-  const ledConfigPromise = getSlowSampleData();
   const ledConfig = use(ledConfigPromise);
 
   return (

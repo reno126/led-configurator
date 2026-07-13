@@ -4,8 +4,9 @@ import { getLedConfig } from "@/services/getLedConfig";
 import type { LedConfig } from "@/services/apiTypes";
 import { H } from "@/ui/typography";
 
+const ledConfigPromise = getLedConfig();
+
 export default function LedContainer() {
-  const ledConfigPromise = getLedConfig();
   const ledConfig = use(ledConfigPromise);
 
   return (

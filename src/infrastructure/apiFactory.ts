@@ -15,13 +15,10 @@ export type PostFetcher<TResponse, TBody> = (
   options?: ApiOptions,
 ) => Promise<ApiResponse<TResponse>>;
 
-const requestSetup: Record<
-  HttpMethod,
-  (arg1: unknown, arg2?: ApiOptions) => RequestInit
-> = {
-  GET: (options) => (options as ApiOptions) || {},
+const requestSetup = {
+  GET: (options?: ApiOptions): RequestInit => options || {},
 
-  POST: (body, options) => ({
+  POST: (body: unknown, options?: ApiOptions): RequestInit => ({
     ...options,
     headers: {
       "Content-Type": "application/json",
@@ -29,7 +26,7 @@ const requestSetup: Record<
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
   }),
-};
+} as const;
 
 export function apiFactory<TResponse = unknown>(
   method: "GET",
@@ -47,7 +44,9 @@ export function apiFactory(method: HttpMethod, url: string) {
   ): Promise<ApiResponse<unknown>> => {
     try {
       const finalOptions: RequestInit = {
-        ...requestSetup[method](bodyOrOptions, options),
+        ...(method === "GET"
+          ? requestSetup.GET(bodyOrOptions as ApiOptions)
+          : requestSetup.POST(bodyOrOptions, options)),
         method,
       };
 

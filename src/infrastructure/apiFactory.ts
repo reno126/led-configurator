@@ -58,6 +58,13 @@ export function apiFactory(method: HttpMethod, url: string) {
         return { success: false, error: message || response.statusText };
       }
 
+      if (
+        response.status === 204 ||
+        response.headers.get("content-length") === "0"
+      ) {
+        return { success: true, data: null };
+      }
+
       const data = await response.json();
       return { success: true, data };
     } catch (error) {

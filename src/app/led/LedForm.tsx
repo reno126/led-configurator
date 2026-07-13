@@ -1,5 +1,4 @@
 import { useActionState } from "react";
-import { LedSubmitButton } from "@/app/led/LedSubmitButton";
 import { postLedConfiguration } from "@/services/postLedConfiguration";
 import {
   Select,
@@ -17,6 +16,7 @@ import {
   FieldLegend,
   FieldSet,
 } from "@/ui/field";
+import { SubmitButton } from "../common/SubmitButton";
 
 export interface FormOption {
   value: string;
@@ -104,7 +104,7 @@ export function LedForm({
         </FieldGroup>
       </FieldSet>
 
-      <LedSubmitButton pending={isPending} />
+      <SubmitButton />
 
       {state?.success && (
         <p role="status" className="text-emerald-600 font-medium text-center">

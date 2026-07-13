@@ -3,6 +3,7 @@ import React from "react";
 
 interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   tag: "h1" | "h2" | "h3" | "h4";
+  variant?: "h1" | "h2" | "h3" | "h4";
 }
 
 const headingVariants = {
@@ -12,10 +13,14 @@ const headingVariants = {
   h4: "scroll-m-20 text-xl font-semibold tracking-tight",
 };
 
-export function H({ tag, className, ...props }: HeadingProps) {
+export function H({ tag, variant, className, ...props }: HeadingProps) {
   const Component = tag;
+  const visualVariant = variant ?? tag;
 
   return (
-    <Component className={cn(headingVariants[tag], className)} {...props} />
+    <Component
+      className={cn(headingVariants[visualVariant], className)}
+      {...props}
+    />
   );
 }

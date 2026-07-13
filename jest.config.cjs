@@ -3,6 +3,9 @@ module.exports = {
   transform: {
     '^.+\\.tsx?$': ['ts-jest', {
       tsconfig: 'tsconfig.jest.json',
+      diagnostics: {
+        ignoreCodes: [1343],
+      },
     }],
   },
   moduleNameMapper: {

@@ -1,4 +1,3 @@
-import { cachePromise } from "@/utils/cachePromise";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import type { LedConfig } from "@/services/apiTypes";
 import { GetLedConfigError } from "@/errors/apiErrors";
@@ -9,7 +8,7 @@ const fetchLedConfig = apiFactory<LedConfig>(
   `${API_BASE_URL}/api/led/config`,
 );
 
-const ledTypesCache = cachePromise(async () => {
+export async function getLedConfig() {
   const result = await fetchLedConfig();
 
   if (!result.success) {
@@ -19,7 +18,4 @@ const ledTypesCache = cachePromise(async () => {
   }
 
   return result.data;
-});
-
-export const getLedConfig = ledTypesCache.get;
-export const clearLedConfigCache = ledTypesCache.clear;
+}

@@ -1,4 +1,3 @@
-import { cachePromise } from "@/utils/cachePromise";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import { GetSlowSampleDataError } from "@/errors/apiErrors";
 import { API_BASE_URL } from "@/config/api";
@@ -8,7 +7,7 @@ const fetchLedConfig = apiFactory<unknown>(
   `${API_BASE_URL}/api-demo-delayed/3`,
 );
 
-const slowSampleDataCache = cachePromise(async () => {
+export async function getSlowSampleData() {
   const result = await fetchLedConfig();
 
   if (!result.success) {
@@ -18,6 +17,4 @@ const slowSampleDataCache = cachePromise(async () => {
   }
 
   return result.data;
-});
-
-export const getSlowSampleData = slowSampleDataCache.get;
+}

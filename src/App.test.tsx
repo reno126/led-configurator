@@ -1,7 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
-import { clearLedConfigCache } from "./services/getLedConfig";
 import { ErrorBoundary } from "./app/common/ErrorBoundary";
 
 let mockShouldLedThrow = false;
@@ -24,7 +23,6 @@ jest.mock("@/app/audio/AudioContainer", () => ({
 }));
 
 jest.mock("./services/getLedConfig", () => ({
-  clearLedConfigCache: jest.fn(),
   getLedConfig: jest.fn(),
 }));
 
@@ -92,15 +90,13 @@ describe("App", () => {
   });
 
   describe("when a component throws an error", () => {
-    it("should call ErrorBoundary with prop clearLedConfigCache", () => {
+    it("should render ErrorBoundary", () => {
       // Arrange
       render(<App />);
 
       // Assert
       expect(screen.getByTestId("error-boundary-mock")).toBeInTheDocument();
       expect(ErrorBoundary).toHaveBeenCalledTimes(1);
-      const [props] = (ErrorBoundary as jest.Mock).mock.calls[0];
-      expect(props.onBeforeReset).toBe(clearLedConfigCache);
     });
   });
 });

@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import NavButtons from "./app/common/NavButtons";
 import { useLazyModules } from "./hooks/useLazyModules";
-import { clearLedConfigCache } from "./services/getLedConfig";
 import { ErrorBoundary } from "./app/common/ErrorBoundary";
 import { Card } from "@/ui/card";
 import { H } from "./ui/typography";
@@ -53,7 +52,7 @@ export function App() {
         </nav>
       </header>
       <main>
-        <ErrorBoundary onBeforeReset={clearLedConfigCache}>
+        <ErrorBoundary>
           <Card
             className={cn(
               "max-w-lg text-left px-6 transition-opacity",

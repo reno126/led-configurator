@@ -29,6 +29,9 @@ const navConfig = [
   },
 ] as const;
 
+const NoActiveModule = <div>No configurator selected</div>;
+const SuspenseFallback = <div>Loading module...</div>;
+
 export function App() {
   const {
     activeKey,
@@ -53,9 +56,9 @@ export function App() {
               isPending ? "opacity-50" : "opacity-100",
             )}
           >
-            {!activeKey && <div>Intro</div>}
+            {!activeKey && NoActiveModule}
 
-            <Suspense fallback={<div>Loading module...</div>}>
+            <Suspense fallback={SuspenseFallback}>
               <ActiveComponent />
             </Suspense>
           </Card>

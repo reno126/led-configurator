@@ -1,13 +1,14 @@
 import { cachePromise } from "@/utils/cachePromise";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import { GetSlowSampleDataError } from "@/errors/apiErrors";
+import { API_BASE_URL } from "@/config/api";
 
 const fetchLedConfig = apiFactory<unknown>(
   "GET",
-  "https://express-js-demo-wheat.vercel.app/api-demo-delayed/3",
+  `${API_BASE_URL}/api-demo-delayed/3`,
 );
 
-const ledTypesCache = cachePromise(async () => {
+const slowSampleDataCache = cachePromise(async () => {
   const result = await fetchLedConfig();
 
   if (!result.success) {
@@ -19,4 +20,4 @@ const ledTypesCache = cachePromise(async () => {
   return result.data;
 });
 
-export const getSlowSampleData = ledTypesCache.get;
+export const getSlowSampleData = slowSampleDataCache.get;

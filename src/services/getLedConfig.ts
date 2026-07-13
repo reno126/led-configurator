@@ -2,10 +2,11 @@ import { cachePromise } from "@/utils/cachePromise";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import type { LedConfig } from "@/services/apiTypes";
 import { GetLedConfigError } from "@/errors/apiErrors";
+import { API_BASE_URL } from "@/config/api";
 
 const fetchLedConfig = apiFactory<LedConfig>(
   "GET",
-  "https://express-js-demo-wheat.vercel.app/api/led/config",
+  `${API_BASE_URL}/api/led/config`,
 );
 
 const ledTypesCache = cachePromise(async () => {

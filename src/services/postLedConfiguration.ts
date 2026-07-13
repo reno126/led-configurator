@@ -1,6 +1,7 @@
 import type { FormValues } from "@/app/led/LedForm";
 import { apiFactory } from "@/infrastructure/apiFactory";
 import type { LedSystemPayload, LedSystemResponse } from "@/services/apiTypes";
+import { API_BASE_URL } from "@/config/api";
 
 export interface ActionState {
   success: boolean;
@@ -10,14 +11,14 @@ export interface ActionState {
 
 const saveLedSystem = apiFactory<LedSystemResponse, LedSystemPayload>(
   "POST",
-  "https://express-js-demo-wheat.vercel.app/api/led/system",
+  `${API_BASE_URL}/api/led/system`,
 );
 
 export async function postLedConfiguration(
   _prevState: ActionState | null,
   formData: FormData,
 ): Promise<ActionState> {
-  //toDo: refactor into parser / validator
+  //toDo: refactor into parser / validaro , ex. use Zod
   const ledType = formData.get("ledType") as string;
   const tabeLenghtVal = formData.get("tabeLenght");
   const tabeLenght = tabeLenghtVal ? Number(tabeLenghtVal) : undefined;

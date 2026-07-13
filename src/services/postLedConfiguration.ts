@@ -18,7 +18,7 @@ export async function postLedConfiguration(
   _prevState: ActionState | null,
   formData: FormData,
 ): Promise<ActionState> {
-  //toDo: refactor into parser / validaro , ex. use Zod
+  //toDo: add parser / validation OR move it to the BFF layer
   const ledType = formData.get("ledType") as string;
   const tabeLenghtVal = formData.get("tabeLenght");
   const tabeLenght = tabeLenghtVal ? Number(tabeLenghtVal) : undefined;

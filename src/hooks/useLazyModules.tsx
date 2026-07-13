@@ -4,7 +4,9 @@ import {
   lazy,
   useMemo,
   type ComponentType,
+  useCallback,
 } from "react";
+import { EmptyComponent } from "./EmptyComponent";
 
 export interface ModuleConfig<TModule extends string> {
   componentKey: TModule;
@@ -26,13 +28,15 @@ export function useLazyModules<TModule extends string>(
     return map;
   }, [config]);
 
-  const handleModuleChange = (key: TModule | null) => {
+  const handleModuleChange = useCallback((key: TModule | null) => {
     startTransition(() => {
       setActiveKey(key);
     });
-  };
+  }, []);
 
-  const ActiveComponent = activeKey ? lazyComponentsMap[activeKey] : () => null;
+  const ActiveComponent = activeKey
+    ? lazyComponentsMap[activeKey]
+    : EmptyComponent;
 
   return {
     activeKey,

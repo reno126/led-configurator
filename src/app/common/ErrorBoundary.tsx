@@ -2,6 +2,7 @@ import React from "react";
 import { ErrorBoundaryBaseComponent } from "@/app/common/ErrorBoundaryBaseComponent";
 import { Card, CardContent, CardHeader, CardTitle } from "@/ui/card";
 import { Button } from "@/ui/button";
+import { hardReset } from "@/utils/hardReset";
 
 interface ErrorBoundaryProps {
   title?: string;
@@ -12,7 +13,7 @@ export function ErrorBoundary({
   title = "Data loading error",
   children,
 }: ErrorBoundaryProps) {
-  const handleHardReset = () => window.location.reload();
+  const handleHardReset = () => hardReset();
   return (
     <ErrorBoundaryBaseComponent
       fallback={(error) => (

@@ -23,6 +23,7 @@ export default function NavButtons<TKey extends string>(
           onClick={() => props.handleNavChange(key)}
           variant={props.activeKey === key ? "default" : "secondary"}
           aria-current={props.activeKey === key ? "page" : undefined}
+          data-testid={`nav-btn-${key}`}
         >
           {label}
         </Button>

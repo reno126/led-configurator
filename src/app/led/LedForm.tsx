@@ -43,14 +43,14 @@ export function LedForm({
   );
 
   return (
-    <form action={formAction} className="space-y-6">
-      <Field>
+    <form action={formAction} className="space-y-6" data-testid="led-form">
+      <Field data-testid="led-select">
         <FieldLabel htmlFor="ledType">LED Type:</FieldLabel>
         <Select
           name="ledType"
           defaultValue={defaultValues?.ledType}
           disabled={isPending}
-          // required
+          
         >
           <SelectTrigger id="ledType">
             <SelectValue placeholder="Select LED type..." />
@@ -65,17 +65,14 @@ export function LedForm({
         </Select>
       </Field>
 
-      <Field>
+      <Field data-testid="led-lenght">
         <FieldLabel htmlFor="tabeLenght">Tape Length:</FieldLabel>
         <Input
           type="number"
-          // min={0}
-          // max={30}
           id="tabeLenght"
           name="tabeLenght"
           defaultValue={defaultValues?.tabeLenght}
           disabled={isPending}
-          // required
         />
       </Field>
 
@@ -92,6 +89,7 @@ export function LedForm({
                 value={opt.value}
                 defaultChecked={defaultValues?.controller?.includes(opt.value)}
                 disabled={isPending}
+                data-testid={`checkbox-${opt.value}`}
               />
               <FieldLabel htmlFor={`controller-${opt.value}`}>
                 {opt.label}
@@ -104,13 +102,13 @@ export function LedForm({
       <SubmitButton />
 
       {state?.success && (
-        <p role="status" className="text-emerald-600 font-medium text-center">
+        <p role="status" className="text-emerald-600 text-center">
           Success! Configuration saved.
         </p>
       )}
 
       {state?.error && (
-        <p role="alert" className="text-destructive font-medium text-center">
+        <p role="alert" className="text-destructive text-center">
           Error: {state.error}
         </p>
       )}

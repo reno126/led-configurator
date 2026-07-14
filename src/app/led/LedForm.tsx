@@ -1,5 +1,8 @@
 import { useActionState } from "react";
-import { postLedConfiguration } from "@/services/postLedConfiguration";
+import {
+  postLedConfiguration,
+  type FormValues,
+} from "@/services/postLedConfiguration";
 import {
   Select,
   SelectContent,
@@ -21,12 +24,6 @@ import { SubmitButton } from "../common/SubmitButton";
 export interface FormOption {
   value: string;
   label: string;
-}
-
-export interface FormValues {
-  ledType?: string;
-  tabeLenght?: number;
-  controller?: string[];
 }
 
 export interface FormProps {
@@ -53,7 +50,7 @@ export function LedForm({
           name="ledType"
           defaultValue={defaultValues?.ledType}
           disabled={isPending}
-          required
+          // required
         >
           <SelectTrigger id="ledType">
             <SelectValue placeholder="Select LED type..." />
@@ -72,13 +69,13 @@ export function LedForm({
         <FieldLabel htmlFor="tabeLenght">Tape Length:</FieldLabel>
         <Input
           type="number"
-          min={0}
-          max={30}
+          // min={0}
+          // max={30}
           id="tabeLenght"
           name="tabeLenght"
           defaultValue={defaultValues?.tabeLenght}
           disabled={isPending}
-          required
+          // required
         />
       </Field>
 

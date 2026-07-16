@@ -1,8 +1,8 @@
 # React + TypeScript + Vite + Tailwind + Shadcn + Zod
 
-This is a very simple demo app presenting some of the new React features.
-It uses client-side fetch data, but no useEffects, based on the use + suspense.
-
-## This project highlights several advantages, but also several disadvantages and consequences resulting from the use of React functions in a pure front-end approach.
+This demo application was built to explore and evaluate the following architectural principles:
+*   **Layered Separation of Concerns:** Establishing clear boundaries between Infrastructure, Data, Presentation, and the Design System layers to keep the codebase decoupled and clean.
+*   **"Zero useEffect" in pure CSR:** Exploring the practical pros and cons of eliminating `useEffect` entirely in a client-side rendered (CSR) context by leveraging event handlers and state transition logic.
+*   **Ease of Extensibility:** Structuring the project to support frictionless future growth, allowing new features and modules to be integrated easily.
 
 ## It uses my dummy api data at https://express-js-demo-wheat.vercel.app/ (public now)
